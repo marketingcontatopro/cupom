@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surpresa Contato Pro</title>
+
+  <!-- Confetti (CDN confiável) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(120deg, #000000, #8b0000, #000000);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #ffffff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 20px;
+      padding: 36px 28px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .cupom {
+      margin: 26px 0 14px;
+      padding: 16px 24px;
+      display: inline-block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #b91c1c, #ef4444);
+      color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(239,68,68,0.5);
+    }
+
+    .obs {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💛 Obrigado por escolher a Contato 💛</h1>
+
+    <p>Cada cliente é especial para nós.</p>
+
+    <p>
+      Por isso, queremos te presentear com um<br />
+      <strong>cupom de 10% de desconto</strong><br />
+      para a sua próxima compra.
+    </p>
+
+    <div class="cupom">CONTATO10</div>
+
+    <p class="obs">Traga este cartão na sua próxima visita à loja.</p>
+  </div>
+
+  <script>
+    // Confete (seguro para GitHub Pages)
+    const duration = 4500;
+    const end = Date.now() + duration;
+
+    (function frame() {
+      confetti({
+        particleCount: 6,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+      if (Date.now() < end) requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
